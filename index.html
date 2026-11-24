@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redis NoSQL Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+<main class="poster" id="poster">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="hdr">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="l3" d="M32 40 6 30v8l26 10 26-10v-8z"/>
+        <path class="l2" d="M32 30 6 20v8l26 10 26-10v-8z"/>
+        <path class="l1" d="M32 8 6 18l26 10 26-10z"/>
+        <path class="star" d="m32 13 2 3.5 4 .6-3 2.8.7 4L32 22l-3.7 1.9.7-4-3-2.8 4-.6z"/>
+      </svg>
+      <div>
+        <h1>REDIS</h1>
+        <p class="tag"><b>RE</b>mote <b>DI</b>ctionary <b>S</b>erver &mdash; the in-memory NoSQL key-value data store</p>
+        <div class="badges">
+          <span>NoSQL</span><span>Key-Value</span><span>In-Memory</span><span>Open Source</span><span>Written in C</span><span>Sub-ms Latency</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst">
+      <div class="inst-name">Sardar Patel Institute of Technology, Mumbai</div>
+      <div class="inst-sub">MCA &middot; Semester I &middot; Database Management Systems &mdash; ISE Poster Presentation</div>
+      <div class="team">
+        <div class="member"><span class="av">AT</span><div><b>Aadesh Tikhe</b><small>2026510067</small></div></div>
+        <div class="member"><span class="av">RG</span><div><b>Rudresh Gadunour</b><small>2026510017</small></div></div>
+        <div class="member"><span class="av">YN</span><div><b>Yuvraj Nirale</b><small>2026510039</small></div></div>
+      </div>
+    </div>
+
+    <div class="tools">
+      <button id="quizBtn" title="Quiz (Q)">&#129504; Quiz</button>
+      <button id="themeBtn" title="Toggle theme (T)">&#9680; Theme</button>
+      <button id="fsBtn" title="Fullscreen (F)">&#x26F6; Full</button>
+    </div>
+  </header>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="stats">
+    <div class="stat" data-t="Sub-millisecond latency" data-d="Because every read and write happens in RAM (no disk seek on the request path), a typical Redis GET/SET completes in well under 1 millisecond. Network round-trip usually costs more than the command itself."><b>&lt;1<span>ms</span></b><small>Average latency</small></div>
+    <div class="stat" data-t="100K+ operations / second" data-d="A single Redis instance on ordinary hardware commonly handles 100,000+ simple operations per second (redis-benchmark). With pipelining and clustering, millions of ops/sec are possible."><b><i data-count="100">0</i>K+</b><small>Ops / sec (single node)</small></div>
+    <div class="stat" data-t="9 core data structures" data-d="Strings, Lists, Sets, Hashes, Sorted Sets, Bitmaps, HyperLogLogs, Streams and Geospatial indexes. Redis 8 adds JSON, Vector Sets, Time Series and probabilistic types to the core."><b><i data-count="9">0</i></b><small>Core data structures</small></div>
+    <div class="stat" data-t="16,384 hash slots" data-d="Redis Cluster divides the key space into 16,384 slots. Slot = CRC16(key) mod 16384. Each master node owns a range of slots, so data is automatically sharded."><b><i data-count="16384">0</i></b><small>Cluster hash slots</small></div>
+    <div class="stat" data-t="512 MB per value" data-d="A single String value (and a key name) can be up to 512 MB. Keys are binary-safe, so anything from text to a JPEG can be stored."><b><i data-count="512">0</i><span>MB</span></b><small>Max string value</small></div>
+    <div class="stat" data-t="Since 2009" data-d="Redis was created by Salvatore Sanfilippo (antirez) in 2009 to scale his real-time web analytics startup LLOOGG. It has been the most popular key-value database on DB-Engines for years."><b><i data-count="2009" data-plain>0</i></b><small>First released</small></div>
+  </section>
+
+  <!-- ===================== MAIN GRID ===================== -->
+  <section class="grid">
+
+    <!-- ========== COLUMN 1 ========== -->
+    <div class="col">
+      <article class="card">
+        <h2><span class="n">01</span>Introduction</h2>
+        <ul class="pts">
+          <li class="pt" data-d="Redis keeps the whole dataset in main memory (RAM). It is used as a <b>database</b>, a <b>cache</b>, a <b>message broker</b> and a <b>streaming engine</b> &mdash; often all in the same application.">Open-source <b>in-memory</b> store: database, cache &amp; broker.</li>
+          <li class="pt" data-d="Written by <b>Salvatore Sanfilippo</b> (nick-name <i>antirez</i>) in 2009 in portable ANSI C. It runs on Linux, macOS and BSD with almost no external dependencies, which keeps it small and fast.">Created by <b>Salvatore Sanfilippo</b> in 2009, written in <b>ANSI C</b>.</li>
+          <li class="pt" data-d="Every record is a <b>key</b> (a unique string such as <code>user:101</code>) pointing to a <b>value</b>. Unlike simple KV stores, the value can be a List, Set, Hash, Sorted Set, Stream etc. &mdash; so Redis is called a <i>data-structure server</i>.">Data stored as <b>key &rarr; value</b>; values are rich structures.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">02</span>Type of Database: NoSQL</h2>
+        <ul class="pts">
+          <li class="pt" data-d="There are no tables, rows, columns, foreign keys or SQL. You do not declare a schema; you just write <code>SET key value</code>. Each key can hold a different type of value.">
+            <b>Schema-less</b> &mdash; no tables, fixed columns, SQL or JOINs.</li>
+          <li class="pt" data-d="NoSQL databases fall into 4 families: <b>Key-Value</b> (Redis, DynamoDB), <b>Document</b> (MongoDB), <b>Column-family</b> (Cassandra) and <b>Graph</b> (Neo4j). Redis is the best-known key-value store.">
+            Belongs to the <b>Key-Value</b> family of the 4 NoSQL types.</li>
+          <li class="pt" data-d="Redis Cluster spreads data across many nodes (scale-out). Like most NoSQL systems it prefers speed and availability, following <b>BASE</b> (Basically Available, Soft state, Eventually consistent) rather than strict ACID across nodes.">
+            <b>Horizontally scalable</b>; <b>BASE</b> over strict ACID.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">03</span>Key Features &amp; Functions</h2>
+        <ul class="pts">
+          <li class="pt" data-d="RAM access is ~100,000&times; faster than a disk seek. Combined with efficient C data structures, most commands are O(1) and complete in microseconds.">&#9889; <b>Blazing speed</b> &mdash; RAM-based, sub-ms response.</li>
+          <li class="pt" data-d="Even though data lives in RAM, Redis can save it to disk using <b>RDB</b> snapshots and/or an <b>AOF</b> (Append Only File) so it survives restarts.">&#128190; <b>Optional persistence</b> &mdash; RDB &amp; AOF.</li>
+          <li class="pt" data-d="A master streams every write to one or more <b>replicas</b> asynchronously. Replicas serve reads and can be promoted if the master fails.">&#128257; <b>Replication</b> &mdash; master &rarr; replicas.</li>
+          <li class="pt" data-d="Each command is atomic. <code>MULTI</code> ... <code>EXEC</code> groups commands into a transaction executed without interruption; <code>WATCH</code> adds optimistic locking (check-and-set).">&#128274; <b>Atomic ops &amp; transactions</b> &mdash; MULTI / EXEC / WATCH.</li>
+          <li class="pt" data-d="<code>PUBLISH</code>/<code>SUBSCRIBE</code> delivers messages to all listeners instantly (fire-and-forget). <b>Streams</b> add a durable log with consumer groups, like a mini-Kafka.">&#128225; <b>Pub/Sub &amp; Streams</b> &mdash; real-time messaging.</li>
+          <li class="pt" data-d="<code>EVAL</code> runs a Lua script atomically inside the server, and Redis 7+ <b>Functions</b> store reusable server-side logic. Saves network round trips.">&#129513; <b>Lua scripting &amp; Functions</b> &mdash; server-side logic.</li>
+        </ul>
+      </article>
+
+      <article class="card grow">
+        <h2><span class="n">04</span>Query Language &amp; Interface <em class="hint">click &rarr; runs in CLI</em></h2>
+        <div class="iface">
+          <div data-t="redis-cli" data-d="Redis has <b>no SQL</b>. You talk to it with simple <b>commands</b> (verb + key + args). The bundled <code>redis-cli</code> terminal sends commands and prints replies; <b>RedisInsight</b> is the official GUI for browsing keys."><b>redis-cli</b><small>CLI + RedisInsight GUI</small></div>
+          <div data-t="RESP protocol" data-d="Clients and server speak <b>RESP</b> (REdis Serialization Protocol), a simple text-based protocol over TCP, default port <b>6379</b>. Easy to implement, fast to parse."><b>RESP / TCP 6379</b><small>wire protocol</small></div>
+          <div data-t="Client libraries" data-d="Official and community client libraries exist for almost every language: <code>redis-py</code> (Python), <code>Jedis</code>/<code>Lettuce</code> (Java), <code>node-redis</code>/<code>ioredis</code> (Node.js), <code>go-redis</code>, <code>StackExchange.Redis</code> (.NET)."><b>Client libraries</b><small>Python, Java, Node</small></div>
+        </div>
+        <ul class="cmds">
+          <li class="cmd" data-run="SET college SPIT|GET college"><code>SET / GET</code><span>store &amp; fetch a string</span></li>
+          <li class="cmd" data-run="SET visits 0|INCR visits|INCR visits"><code>INCR</code><span>atomic counter</span></li>
+          <li class="cmd" data-run="SET otp 4821 EX 30|TTL otp"><code>EXPIRE / TTL</code><span>auto-expire keys</span></li>
+          <li class="cmd" data-run="RPUSH tasks t1 t2 t3|LRANGE tasks 0 -1"><code>RPUSH / LRANGE</code><span>queue / list</span></li>
+          <li class="cmd" data-run="HSET student:17 name Aadesh sem 1|HGETALL student:17"><code>HSET / HGETALL</code><span>object-like record</span></li>
+          <li class="cmd" data-run="ZADD lb 90 Aadesh 85 Rudresh 95 Yuvraj|ZREVRANGE lb 0 -1 WITHSCORES"><code>ZADD / ZREVRANGE</code><span>ranked leaderboard</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- ========== COLUMN 2 ========== -->
+    <div class="col">
+      <article class="card">
+        <h2><span class="n">05</span>Data Model: Structures <em class="hint">click to explore</em></h2>
+        <div class="ds">
+          <button class="dsx" data-ds="String"><i>Aa</i><b>String</b><small>text, numbers, blobs</small></button>
+          <button class="dsx" data-ds="List"><i>[ ]</i><b>List</b><small>ordered, queues</small></button>
+          <button class="dsx" data-ds="Set"><i>{ }</i><b>Set</b><small>unique members</small></button>
+          <button class="dsx" data-ds="Hash"><i>#</i><b>Hash</b><small>field &rarr; value map</small></button>
+          <button class="dsx" data-ds="Sorted Set"><i>&#8645;</i><b>Sorted Set</b><small>ranked by score</small></button>
+          <button class="dsx" data-ds="Bitmap"><i>01</i><b>Bitmap</b><small>bit-level flags</small></button>
+          <button class="dsx" data-ds="HyperLogLog"><i>&asymp;</i><b>HyperLogLog</b><small>unique count, 12 KB</small></button>
+          <button class="dsx" data-ds="Stream"><i>&#8811;</i><b>Stream</b><small>append-only log</small></button>
+          <button class="dsx" data-ds="Geospatial"><i>&#9673;</i><b>Geospatial</b><small>lat / long radius</small></button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">06</span>Data Storage &amp; Persistence</h2>
+        <ul class="pts">
+          <li class="pt" data-d="<b>RDB (Redis Database)</b> saves a compact point-in-time snapshot (<code>dump.rdb</code>) every N seconds if M keys changed (e.g. <code>save 60 1000</code>). The server forks a child process, so the main thread is not blocked. Fast restarts, but writes since the last snapshot can be lost."><b>RDB</b> &mdash; periodic point-in-time snapshots; compact, fast restart.</li>
+          <li class="pt" data-d="<b>AOF (Append Only File)</b> logs every write command. On restart the log is replayed. <code>appendfsync always</code> = no loss but slower, <code>everysec</code> (default) = at most ~1 s of loss, <code>no</code> = OS decides. AOF is rewritten in the background to stay small."><b>AOF</b> &mdash; logs every write; fsync always / everysec / no.</li>
+          <li class="pt" data-d="Since Redis 4/7 the AOF can start with an RDB preamble followed by incremental AOF commands. You get RDB's fast loading <b>and</b> AOF's durability. Recommended for production."><b>Hybrid (RDB + AOF)</b> &mdash; best of both, recommended.</li>
+        </ul>
+        <div class="crash">
+          <div class="crow"><span>RDB</span><div class="cells" data-mode="rdb"></div><em>&ndash;</em></div>
+          <div class="crow"><span>AOF everysec</span><div class="cells" data-mode="sec"></div><em>&ndash;</em></div>
+          <div class="crow"><span>AOF always</span><div class="cells" data-mode="always"></div><em>&ndash;</em></div>
+          <button id="crashBtn">&#9889; Simulate crash after 9 writes</button>
+          <div class="prt crash-cap">&#9889; Server crashed after 9 writes &mdash; <span class="g">&#9632;</span> recovered &nbsp; <span class="l">&#9633;</span> lost</div>
+        </div>
+      </article>
+
+      <article class="card grow">
+        <h2><span class="n">07</span>Architecture</h2>
+        <ul class="pts">
+          <li class="pt" data-d="All commands run one after another on a single main thread, so there are no locks and every command is automatically <b>atomic</b>. Redis 6+ adds optional I/O threads for reading/writing sockets, but command execution stays single-threaded."><b>Single-threaded event loop</b> &rarr; no locks, every command atomic.</li>
+          <li class="pt" data-d="Redis uses OS-level I/O multiplexing (<code>epoll</code> on Linux, <code>kqueue</code> on macOS/BSD). One thread watches thousands of sockets and serves whichever is ready &mdash; no thread-per-client overhead."><b>I/O multiplexing</b> (epoll/kqueue) serves 10K+ clients.</li>
+          <li class="pt" data-d="One master accepts writes; replicas receive a full sync (RDB) and then a continuous stream of commands. Use replicas to scale reads, run backups, and as hot standbys."><b>Master&ndash;Replica</b> replication for read scaling &amp; backup.</li>
+          <li class="pt" data-d="<b>Sentinel</b> processes monitor the master, agree (quorum) when it is down, promote a replica to master, and tell clients the new address &mdash; giving <b>High Availability</b> without sharding."><b>Redis Sentinel</b> &mdash; monitoring + automatic failover (HA).</li>
+          <li class="pt" data-d="<b>Redis Cluster</b> shards keys across masters using 16,384 hash slots: <code>slot = CRC16(key) mod 16384</code>. Each master has replicas; the cluster fails over automatically. Hash tags <code>{user1}</code> keep related keys on one node."><b>Redis Cluster</b> &mdash; auto-sharding over 16,384 hash slots.</li>
+          <li class="pt" data-d="Keys can have a <b>TTL</b> (<code>EXPIRE</code>) and are removed lazily + by an active background cycle. When <code>maxmemory</code> is reached, an <b>eviction policy</b> frees space: <code>allkeys-lru</code>, <code>allkeys-lfu</code>, <code>volatile-ttl</code>, <code>random</code> or <code>noeviction</code>."><b>Expiry &amp; eviction</b> &mdash; TTL + LRU / LFU / TTL policies.</li>
+        </ul>
+        <div class="arch">
+          <div class="node m">Master<small>writes</small></div>
+          <div class="flow"><span></span><span></span><span></span></div>
+          <div class="reps"><div class="node r">Replica 1</div><div class="node r">Replica 2</div><div class="node r">Replica 3</div></div>
+          <div class="node s">Sentinel &times;3<small>watch &amp; failover</small></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ========== COLUMN 3 ========== -->
+    <div class="col wide">
+      <article class="card cli-card grow">
+        <h2><span class="n">08</span><span class="scr">Try Redis Live</span><span class="prt">Redis CLI in Action</span> <em class="hint">type a command &amp; press Enter &middot; HELP</em></h2>
+        <div class="term" id="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>redis-cli &mdash; 127.0.0.1:6379</span><b id="keyCount">0 keys</b></div>
+          <div class="term-out" id="termOut"></div>
+          <form class="term-in" id="termForm" autocomplete="off">
+            <span>127.0.0.1:6379&gt;</span><input id="termInput" spellcheck="false" placeholder="SET name Redis">
+          </form>
+        </div>
+        <div class="quick">
+          <button data-q="PING">PING</button>
+          <button data-q="SET course DBMS EX 60">SET &hellip; EX</button>
+          <button data-q="INCR hits">INCR</button>
+          <button data-q="SADD db redis mongo neo4j">SADD</button>
+          <button data-q="KEYS *">KEYS *</button>
+          <button data-q="MULTI|INCR a|INCR a|EXEC">MULTI/EXEC</button>
+          <button data-q="PFADD v u1 u2 u3 u1|PFCOUNT v">HLL</button>
+          <button data-q="GEOADD city 72.8777 19.0760 Mumbai 73.8567 18.5204 Pune|GEODIST city Mumbai Pune km">GEO</button>
+          <button data-q="FLUSHALL">FLUSHALL</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">09</span>Cache-Aside Pattern <em class="hint">fetch a user twice</em></h2>
+        <div class="cache">
+          <div class="cache-flow">
+            <div class="cn">App</div><span class="ar" id="ar1">&rarr;</span>
+            <div class="cn red" id="cnRedis">Redis<small>cache</small></div><span class="ar" id="ar2">&rarr;</span>
+            <div class="cn" id="cnDb">MySQL<small>disk DB</small></div>
+          </div>
+          <div class="cache-btns">
+            <button data-u="101">GET user:101</button>
+            <button data-u="102">GET user:102</button>
+            <button data-u="103">GET user:103</button>
+            <button id="cacheFlush" class="ghost">Flush cache</button>
+          </div>
+          <div class="lat">
+            <div class="latrow"><span>Last request</span><div class="bar"><i id="latBar"></i></div><b id="latVal">&ndash;</b></div>
+            <div class="cache-stats"><span>Hits <b id="cHit">0</b></span><span>Misses <b id="cMiss">0</b></span><span>Hit ratio <b id="cRatio">0%</b></span></div>
+            <div class="cache-log" id="cacheLog">Click a button: 1st request = MISS (reads DB, fills cache) &middot; 2nd = HIT (served from RAM).</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">10</span>Evolution</h2>
+        <ol class="tl">
+          <li class="pt-t" data-t="2009 &mdash; Redis is born" data-d="antirez wrote Redis to fix MySQL scaling problems in his real-time analytics product LLOOGG and open-sourced it under the BSD licence."><b>2009</b>Born at LLOOGG, BSD licence</li>
+          <li class="pt-t" data-t="2013 &mdash; Sentinel (2.8)" data-d="Redis 2.8 shipped a stable Sentinel for monitoring and automatic failover, making Redis highly available."><b>2013</b>Sentinel HA (v2.8)</li>
+          <li class="pt-t" data-t="2015 &mdash; Redis Cluster (3.0)" data-d="Redis 3.0 introduced native Cluster: automatic sharding over 16,384 hash slots with built-in failover."><b>2015</b>Redis Cluster (v3.0)</li>
+          <li class="pt-t" data-t="2018 &mdash; Streams (5.0)" data-d="Redis 5.0 added the Stream data type with consumer groups, enabling durable event logs and message queues."><b>2018</b>Streams (v5.0)</li>
+          <li class="pt-t" data-t="2024 &mdash; Licence change &amp; Valkey" data-d="Redis moved from BSD to dual RSALv2/SSPLv1 licences (source-available). The Linux Foundation then forked the last BSD version as <b>Valkey</b>, backed by AWS, Google and others."><b>2024</b>Licence change &rarr; Valkey fork</li>
+          <li class="pt-t" data-t="2025 &mdash; Redis 8" data-d="Redis 8 added <b>AGPLv3</b> as an open-source licence option and merged JSON, Query Engine, Time Series, probabilistic types and new <b>Vector Sets</b> (for AI similarity search) into core Redis."><b>2025</b>Redis 8: AGPLv3, Vector Sets</li>
+        </ol>
+      </article>
+    </div>
+
+    <!-- ========== COLUMN 4 ========== -->
+    <div class="col">
+      <article class="card">
+        <h2><span class="n">11</span>Real-World Use Cases</h2>
+        <div class="uses">
+          <div class="use" data-t="Caching" data-d="Store results of slow DB queries or API calls in Redis with a TTL. Reduces DB load and cuts response time from ~100 ms to &lt;1 ms. The most common use of Redis."><i>&#9889;</i><b>Caching</b><small>DB / API results</small></div>
+          <div class="use" data-t="Session store" data-d="Web/mobile login sessions are kept in a Hash with an expiry. Any app server can read them, so users stay logged in across a load-balanced fleet."><i>&#128100;</i><b>Sessions</b><small>login tokens + TTL</small></div>
+          <div class="use" data-t="Leaderboards" data-d="A Sorted Set keeps players ordered by score automatically. <code>ZINCRBY</code> updates a score, <code>ZREVRANGE 0 9</code> returns the top 10 in O(log n)."><i>&#127942;</i><b>Leaderboards</b><small>Sorted Sets</small></div>
+          <div class="use" data-t="Rate limiting" data-d="<code>INCR</code> a key like <code>rate:ip:minute</code> and <code>EXPIRE</code> it in 60 s. If the counter exceeds the limit, block the request. Used for APIs and OTP throttling."><i>&#128678;</i><b>Rate limiting</b><small>INCR + EXPIRE</small></div>
+          <div class="use" data-t="Queues &amp; messaging" data-d="Lists (<code>LPUSH</code>/<code>BRPOP</code>) give simple job queues; Pub/Sub powers chat and notifications; Streams give durable queues with consumer groups (Celery, Sidekiq, BullMQ use Redis)."><i>&#128236;</i><b>Queues / Pub-Sub</b><small>jobs, chat, events</small></div>
+          <div class="use" data-t="Real-time analytics &amp; AI" data-d="Counters, Bitmaps and HyperLogLogs track live visitors, DAU and unique counts. Geo commands find nearby drivers; Vector search powers AI/semantic caching."><i>&#128200;</i><b>Analytics / Geo / AI</b><small>live counts, nearby</small></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">12</span>Comparison: Redis vs MySQL</h2>
+        <table class="vs">
+          <thead><tr><th></th><th>Redis (NoSQL)</th><th>MySQL (RDBMS)</th></tr></thead>
+          <tbody>
+            <tr data-t="Data model" data-d="RDBMS: data in normalized tables of rows and columns. Redis: each key maps to a value that may be a string, list, set, hash, etc."><td>Model</td><td>Key &rarr; Value</td><td>Tables &amp; rows</td></tr>
+            <tr data-t="Storage" data-d="Redis serves everything from RAM and optionally persists to disk. RDBMS keeps data on disk and caches pages in a buffer pool."><td>Storage</td><td>RAM-first</td><td>Disk-first</td></tr>
+            <tr data-t="Query language" data-d="Redis uses simple commands (GET, HSET, ZADD...). RDBMS uses declarative SQL with WHERE, GROUP BY, aggregates and sub-queries."><td>Query</td><td>Commands</td><td>SQL</td></tr>
+            <tr data-t="Schema" data-d="Redis needs no schema definition. RDBMS needs CREATE TABLE with fixed columns and data types before inserting."><td>Schema</td><td>Schema-less</td><td>Fixed schema</td></tr>
+            <tr data-t="Relationships" data-d="Redis has no foreign keys or JOINs; relations are modelled manually with key naming (<code>user:1:orders</code>). RDBMS enforces relationships with FKs and JOINs."><td>Relations</td><td>No JOINs / FK</td><td>JOINs, FK</td></tr>
+            <tr data-t="Scaling &amp; consistency" data-d="Redis scales out with Cluster sharding and is eventually consistent across replicas. RDBMS traditionally scales up and guarantees full ACID."><td>Scaling</td><td>Horizontal, BASE</td><td>Vertical, ACID</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2><span class="n">13</span>Advantages &amp; Limitations</h2>
+        <div class="pc">
+          <ul class="pts pro">
+            <li class="pt" data-d="In-memory design + O(1) operations deliver sub-millisecond latency and 100K+ ops/sec per node.">Extreme speed</li>
+            <li class="pt" data-d="Nine-plus native structures mean less application code: rankings, sets, queues and counters come built in.">Rich data types</li>
+            <li class="pt" data-d="Tiny footprint, easy install, simple commands, clients for every language, works as cache, DB and broker.">Simple &amp; versatile</li>
+          </ul>
+          <ul class="pts con">
+            <li class="pt" data-d="Dataset must fit in RAM, which is far costlier per GB than disk. Large datasets need many nodes.">RAM-bound, costly</li>
+            <li class="pt" data-d="No SQL, JOINs or ad-hoc queries; you design keys around access patterns (Redis 8 Query Engine helps).">Limited querying</li>
+            <li class="pt" data-d="With RDB or AOF everysec, the last seconds of writes may be lost on a crash; replication is asynchronous.">Durability trade-off</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card grow">
+        <h2><span class="n">14</span>Real-World Applications</h2>
+        <div class="who">
+          <span data-t="Twitter / X" data-d="Uses Redis to build and cache home timelines for hundreds of millions of users.">Twitter / X</span>
+          <span data-t="GitHub" data-d="Uses Redis for job queues, caching and routing information.">GitHub</span>
+          <span data-t="Snapchat" data-d="Uses Redis-compatible in-memory storage for low-latency feature data.">Snapchat</span>
+          <span data-t="Stack Overflow" data-d="Runs a multi-level cache with Redis to serve pages in milliseconds.">Stack Overflow</span>
+          <span data-t="Instagram" data-d="Used Redis to map hundreds of millions of media IDs to user IDs memory-efficiently with Hashes.">Instagram</span>
+          <span data-t="Uber" data-d="Uses Redis extensively for caching and geospatial/real-time data at massive request rates.">Uber</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ftr">
+    <div class="concl"><b>Conclusion:</b> Redis trades disk-based storage &amp; SQL for <b>RAM speed</b> and <b>flexible data structures</b> &mdash; making it the go-to NoSQL store for caching, sessions and real-time apps alongside a traditional RDBMS.</div>
+    <div class="refs"><b>References:</b> redis.io/docs &middot; <i>Redis in Action</i> &ndash; J. Carlson &middot; <i>Seven Databases in Seven Weeks</i></div>
+    <div class="keys scr">Click any point &middot; <kbd>F</kbd> full &middot; <kbd>T</kbd> theme &middot; <kbd>Q</kbd> quiz</div>
+  </footer>
+</main>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-x" id="modalX" aria-label="Close">&times;</button>
+    <h3 id="modalT"></h3>
+    <div id="modalD"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
