@@ -6,7 +6,7 @@
 | Team Member | Roll No. |
 |---|---|
 | Aadesh Tikhe | 2026510067 |
-| Rudresh Gadunour | 2026510017 |
+| Rudresh Gaudnour | 2026510017 |
 | Yuvraj Nirale | 2026510039 |
 
 > **PDF for submission:** `Redis_Poster.pdf` (dark) or `Redis_Poster_light.pdf` (light, better for printing).

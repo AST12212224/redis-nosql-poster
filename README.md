@@ -3,7 +3,7 @@
 Single-slide poster on **Redis**, the in-memory NoSQL key-value data store.
 Sardar Patel Institute of Technology (SPIT), Mumbai · MCA Semester I · Database Management Systems.
 
-**Team:** Aadesh Tikhe (2026510067) · Rudresh Gadunour (2026510017) · Yuvraj Nirale (2026510039)
+**Team:** Aadesh Tikhe (2026510067) · Rudresh Gaudnour (2026510017) · Yuvraj Nirale (2026510039)
 
 ## Files
 | File | What it is |
