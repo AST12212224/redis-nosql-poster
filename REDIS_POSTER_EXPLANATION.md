@@ -9,7 +9,7 @@
 | Rudresh Gaudnour | 2026510017 |
 | Yuvraj Nirale | 2026510039 |
 
-> **PDF for submission:** `Redis_Poster.pdf` (dark) or `Redis_Poster_light.pdf` (light, better for printing).
+> **PDF for submission:** `Redis_Poster.pdf` (white theme).
 >
 > **How to open the poster:** open `index.html` in Chrome or Edge. The poster scales to any screen.
 > Press **F** for fullscreen, **T** to switch between dark and light theme, **Q** for a quiz, and **/** to jump to the live terminal. Click any point to see its explanation in a popup.

@@ -8,8 +8,7 @@ Sardar Patel Institute of Technology (SPIT), Mumbai · MCA Semester I · Databas
 ## Files
 | File | What it is |
 |---|---|
-| `Redis_Poster.pdf` | Poster for submission (dark theme) |
-| `Redis_Poster_light.pdf` | Same poster, light theme (better for printing) |
+| `Redis_Poster.pdf` | Poster for submission (white theme) |
 | `index.html`, `style.css`, `script.js` | Interactive poster: live Redis CLI simulator, cache demo, crash simulator, quiz |
 | `REDIS_POSTER_EXPLANATION.md` | Explanation of every point on the poster |
 
@@ -21,4 +20,4 @@ To regenerate the PDF, use Chrome's Print → Save as PDF (the print layout is b
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
   --virtual-time-budget=5000 --print-to-pdf=Redis_Poster.pdf "file://$PWD/index.html"
 ```
-Add `?theme=light` to the URL for the light version.
+The PDF / print layout always uses the white theme and hides the on-screen buttons.

@@ -275,11 +275,17 @@ kbd { font-size: 11px; padding: 1px 5px; border: 1px solid var(--line); border-b
 
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
+  /* PDF always uses the white (light) theme */
+  :root, :root[data-theme] {
+    --bg: #f5f2ed; --panel: #ffffff; --panel2: #f6efe9; --line: #e4dcd2;
+    --text: #1b1e25; --muted: #5d6573; --red2: #c42a20; --amber: #b86e00;
+    --green: #138a57; --blue: #1f6fd1; --term: #10131a; --shadow: none;
+  }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   html, body { height: auto; overflow: visible; background: var(--bg); }
   #stage { position: static; }
   .poster { position: relative; left: 0; top: 0; transform: none !important; box-shadow: none; page-break-inside: avoid; }
-  .tools, .hint, .scr, #crashBtn, .quick, .cache-btns, .modal { display: none !important; }
+  .tools, .tools *, .hint, .scr, #crashBtn, .quick, .cache-btns, .modal { display: none !important; visibility: hidden !important; }
   .prt { display: block; }
   h2 .prt { display: inline; }
   .hdr { grid-template-columns: 1fr auto; }
