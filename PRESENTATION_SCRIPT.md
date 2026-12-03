@@ -6,9 +6,9 @@
 
 | Speaker | Roll No. | Sections | Time |
 |---|---|---|---|
-| **Aadesh Tikhe** | 2026510067 | Opening, 01 Introduction, 02 Type of Database, 03 Key Features, 04 Query Language & Interface | ~3 min |
-| **Rudresh Gaudnour** | 2026510017 | 05 Data Model, 06 Data Storage & Persistence, 07 Architecture | ~3 min |
-| **Yuvraj Nirale** | 2026510039 | 08 CLI, 09 Cache-Aside, 10 Evolution, 11 & 14 Applications, 12 Comparison, 13 Pros & Cons, Conclusion | ~3–4 min |
+| **Rudresh Gaudnour** | 2026510017 | Opening, 01 Introduction, 02 Type of Database, 03 Key Features, 04 Query Language & Interface | ~3 min |
+| **Aadesh Tikhe** | 2026510067 | 05 Data Model, 06 Data Storage & Persistence, 07 Architecture, 08 CLI, 09 Cache-Aside, 10 Evolution | ~4–5 min |
+| **Yuvraj Nirale** | 2026510039 | 11 & 14 Applications, 12 Comparison, 13 Pros & Cons, Conclusion | ~3 min |
 
 > **Total:** about 10 minutes, plus questions. If the examiner says "2 minutes only", use the **Short version** at the end.
 > The split is only a suggestion. Swap sections freely, but each person should be able to explain *any* section if asked.
@@ -25,15 +25,15 @@
 
 ---
 
-# PART 1: Aadesh Tikhe
+# PART 1: Rudresh Gaudnour
 
 ## Opening (≈ 30 sec)
 
-> Good morning, ma'am / sir. We are Aadesh Tikhe, Rudresh Gaudnour and Yuvraj Nirale from MCA Semester One.
+> Good morning, ma'am / sir. I am Rudresh Gaudnour, and with me are Aadesh Tikhe and Yuvraj Nirale, from MCA Semester One.
 >
 > Our poster is on **Redis**, which stands for **RE**mote **DI**ctionary **S**erver. Redis is an **in-memory NoSQL key-value data store**. It is one of the most widely used databases in the world today, and you have almost certainly used an application that runs on it: Twitter, GitHub, Instagram and Uber all use Redis.
 >
-> We have divided our poster into fourteen sections. I will cover what Redis is, what type of database it is, its features and how we query it. Rudresh will explain its data model and how it stores data, and Yuvraj will cover real-world use and how it compares with MySQL.
+> We have divided our poster into fourteen sections. I will cover what Redis is, what type of database it is, its features and how we query it. Aadesh will explain its data model, how it stores data, its architecture, and show it in action. Yuvraj will cover real-world use and how it compares with MySQL.
 
 *Point at the six numbers in the strip under the header.*
 
@@ -82,7 +82,7 @@
 > Redis has six key features.
 >
 > 1. **Blazing speed.** RAM is roughly one lakh times faster than a hard-disk seek, and most Redis commands are O(1), meaning constant time. So responses come in **under one millisecond**.
-> 2. **Optional persistence.** Even though data is in RAM, Redis can save it to disk using **RDB snapshots** or an **AOF log**, so data survives a restart. Rudresh will explain these in detail.
+> 2. **Optional persistence.** Even though data is in RAM, Redis can save it to disk using **RDB snapshots** or an **AOF log**, so data survives a restart. Aadesh will explain these in detail.
 > 3. **Replication.** One **master** server sends every write to one or more **replica** servers. Replicas handle read traffic and act as backups.
 > 4. **Atomic operations and transactions.** Every single command is atomic: it either runs completely or not at all. To group commands, we write `MULTI`, then the commands, then `EXEC`, and they run together with no other client in between. `WATCH` adds optimistic locking: if someone changes the key in the meantime, the transaction is cancelled.
 > 5. **Pub/Sub and Streams** for real-time messaging. With `PUBLISH` and `SUBSCRIBE`, one message reaches all listeners instantly, which is how chat apps and live notifications work. **Streams** are a permanent message log, similar to Apache Kafka.
@@ -112,15 +112,15 @@
 > - `ZADD` and `ZREVRANGE` maintain a **ranked leaderboard**.
 
 **Handover:**
-> Now Rudresh will explain how Redis models and stores this data.
+> Now Aadesh will explain how Redis models and stores this data.
 
 ---
 
-# PART 2: Rudresh Gaudnour
+# PART 2: Aadesh Tikhe
 
 ## 05 · Data Model: Data Structures (≈ 1 min 15 sec)
 
-> Thank you, Aadesh. Redis follows the **key-value data model**. Every key is unique, and the value stored under it can be one of **nine data structures**. This is what makes Redis more powerful than a simple key-value store.
+> Thank you, Rudresh. Redis follows the **key-value data model**. Every key is unique, and the value stored under it can be one of **nine data structures**. This is what makes Redis more powerful than a simple key-value store.
 
 *Point at each tile as you name it, going row by row.*
 
@@ -184,16 +184,11 @@
 
 > This diagram shows a master sending data to three replicas, with Sentinels watching for failure.
 
-**Handover:**
-> Now Yuvraj will show how Redis is used in the real world.
-
 ---
-
-# PART 3: Yuvraj Nirale
 
 ## 08 · Redis CLI in Action (≈ 30 sec)
 
-> Thank you, Rudresh. This panel shows a real `redis-cli` session, so you can see what the commands from section 04 actually return.
+> Now let's see Redis in action. This panel shows a real `redis-cli` session, so you can see what the commands from section 04 actually return.
 >
 > - We `SET college SPIT` and Redis replies **OK**.
 > - `INCR visits` returns **integer 1**. The key didn't exist, so Redis started it at zero and added one.
@@ -227,11 +222,16 @@
 > - **2024**: Redis changes its licence to "source-available". In response, the Linux Foundation creates an open-source fork called **Valkey**, which is backed by AWS and Google.
 > - **2025**: **Redis 8** adds the **AGPLv3** open-source licence back as an option. It also builds JSON support, a query engine and **Vector Sets** for AI similarity search into core Redis.
 
+**Handover:**
+> Now Yuvraj will show where Redis is used in the real world and how it compares with MySQL.
+
 ---
+
+# PART 3: Yuvraj Nirale
 
 ## 11 · Real-World Use Cases (≈ 45 sec)
 
-> Six real-world use cases:
+> Thank you, Aadesh. Now, where is Redis actually used? Six real-world use cases:
 > 1. **Caching**, which we just saw. Slow results are stored with an expiry time.
 > 2. **Session store.** When you log in to a website, your session is kept in Redis with an expiry. Any server can read it, so you stay logged in even if requests go to different servers.
 > 3. **Leaderboards** for games, using **Sorted Sets**. `ZINCRBY` updates a score, and `ZREVRANGE 0 9` gives the top ten instantly.
@@ -296,9 +296,9 @@
 
 # Short version (2 minutes, if time is limited)
 
-> **Aadesh:** Redis, Remote Dictionary Server, is an open-source, **in-memory NoSQL key-value** database created in 2009 by Salvatore Sanfilippo. It is NoSQL because it is schema-less, has no SQL or JOINs, scales horizontally and follows BASE. We query it with simple commands like SET, GET and INCR, through redis-cli or client libraries, over the RESP protocol on port 6379.
+> **Rudresh:** Redis, Remote Dictionary Server, is an open-source, **in-memory NoSQL key-value** database created in 2009 by Salvatore Sanfilippo. It is NoSQL because it is schema-less, has no SQL or JOINs, scales horizontally and follows BASE. We query it with simple commands like SET, GET and INCR, through redis-cli or client libraries, over the RESP protocol on port 6379.
 >
-> **Rudresh:** Its data model is key-value, but values can be nine structures: string, list, set, hash, sorted set, bitmap, HyperLogLog, stream and geospatial. All data lives in RAM, and it is persisted to disk with RDB snapshots, an AOF log, or both. It runs on a single thread, so there are no locks, and it scales with replicas, Sentinel for failover and Cluster for sharding over 16,384 slots.
+> **Aadesh:** Its data model is key-value, but values can be nine structures: string, list, set, hash, sorted set, bitmap, HyperLogLog, stream and geospatial. All data lives in RAM, and it is persisted to disk with RDB snapshots, an AOF log, or both. It runs on a single thread, so there are no locks, and it scales with replicas, Sentinel for failover and Cluster for sharding over 16,384 slots. As a cache in front of MySQL, it turns a 100-millisecond database read into a sub-millisecond one.
 >
 > **Yuvraj:** It is used for caching, sessions, leaderboards, rate limiting and queues, by companies like Twitter, GitHub and Uber. Compared with MySQL it is faster and more flexible, but it is limited by RAM, has weaker querying, and can lose a few seconds of data in a crash. So it works alongside MySQL, not instead of it. Thank you.
 
