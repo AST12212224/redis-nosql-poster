@@ -11,6 +11,7 @@ Sardar Patel Institute of Technology (SPIT), Mumbai · MCA Semester I · Databas
 | `Redis_Poster.pdf` | Poster for submission (white theme) |
 | `index.html`, `style.css`, `script.js` | Interactive poster: live Redis CLI simulator, cache demo, crash simulator, quiz |
 | `REDIS_POSTER_EXPLANATION.md` | Explanation of every point on the poster |
+| `PRESENTATION_SCRIPT.md` | Full speaking script split between the 3 presenters, likely questions with answers, and a cheat sheet |
 
 ## Usage
 Open `index.html` in Chrome. Keyboard shortcuts: **F** fullscreen · **T** theme · **Q** quiz · **/** focus the terminal.
