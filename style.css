@@ -237,7 +237,7 @@ code, kbd { font-family: var(--mono); }
 .who span:hover { border-color: var(--red); color: var(--red2); }
 
 /* ============ FOOTER ============ */
-.ftr { display: grid; grid-template-columns: 1.6fr 1fr auto; gap: 16px; align-items: center; font-size: 12.5px; padding: 8px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.ftr { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: center; font-size: 12.5px; padding: 8px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
 .concl b:first-child, .refs b { color: var(--red2); }
 .refs { color: var(--muted); }
 .keys { color: var(--muted); white-space: nowrap; }
